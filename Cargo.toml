@@ -1,0 +1,18 @@
+[package]
+name = "ara706"
+version = "1.0.0"
+edition = "2021"
+description = "ARA 706 Auditor de Acessibilidade — WCAG página por página, local e sem crates externas"
+license = "MIT"
+
+[lib]
+name = "ara706"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ara706"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+debug = false
