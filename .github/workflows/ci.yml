@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  testar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Versões
+        run: |
+          rustc --version
+          cargo --version
+      - name: Testes
+        run: cargo test
+      - name: Compilar release e conferir demo, CLI e gráfico byte a byte
+        run: |
+          cargo build --release
+          chmod +x bin/ara706
+          ./bin/ara706 demo
+          ./bin/ara706 contraste '#1a5c2e' '#ffffff'
+          ./bin/ara706 auditar exemplo/pagina.html || test $? -eq 1
+          ./bin/ara706 grafico /tmp/grafico-706.svg
+          diff assets/grafico.svg /tmp/grafico-706.svg
